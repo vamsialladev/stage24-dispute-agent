@@ -1,0 +1,138 @@
+{
+  "accessed": "2026-12-20",
+  "verification_note": "verified=true means the page was opened with an automated fetch tool that returns a machine-extracted reading of the page, and that reading contained the figure. Pages were not viewed by a human. It does not mean the publisher's own method was audited.",
+  "benchmarks": [
+    {
+      "id": "wage_bookkeeping_clerk",
+      "priority": 1,
+      "metric": "Median pay, bookkeeping, accounting, and auditing clerks (SOC 43-3031)",
+      "value": {
+        "hourly": 24.36,
+        "annual": 50670
+      },
+      "unit": "USD",
+      "population": "US wage and salary workers in the occupation, all industries",
+      "source_organisation": "US Bureau of Labor Statistics",
+      "page_title": "Bookkeeping, Accounting, and Auditing Clerks, Occupational Outlook Handbook",
+      "url": "https://www.bls.gov/ooh/office-and-administrative-support/bookkeeping-accounting-and-auditing-clerks.htm",
+      "data_date": "May 2025",
+      "publication_date": "Page last modified 2026-08-27",
+      "accessed": "2026-12-20",
+      "source_quality": "official statistics",
+      "strength": "strong",
+      "limitation": "National median wage only; excludes benefits, varies by region and industry, and is not specific to reconciliation analysts.",
+      "verified": true
+    },
+    {
+      "id": "wage_accountant",
+      "priority": 1,
+      "metric": "Median pay, accountants and auditors",
+      "value": {
+        "hourly": 40.23,
+        "annual": 83680
+      },
+      "unit": "USD",
+      "population": "US wage and salary workers in the occupation, all industries",
+      "source_organisation": "US Bureau of Labor Statistics",
+      "page_title": "Accountants and Auditors, Occupational Outlook Handbook",
+      "url": "https://www.bls.gov/ooh/business-and-financial/accountants-and-auditors.htm",
+      "data_date": "May 2025",
+      "publication_date": "Page last modified 2026-11-30",
+      "accessed": "2026-12-20",
+      "source_quality": "official statistics",
+      "strength": "strong",
+      "limitation": "National median wage only; excludes benefits. A proxy for a senior reviewer, not an exact role match.",
+      "verified": true
+    },
+    {
+      "id": "ecec_wage_share",
+      "priority": 2,
+      "metric": "Wages and salaries as a share of total employer compensation cost",
+      "value": {
+        "total_compensation_per_hour": 47.39,
+        "wages_per_hour": 33.17,
+        "benefits_per_hour": 14.22,
+        "wages_percent": 70.0,
+        "benefits_percent": 30.0
+      },
+      "unit": "USD per hour worked; percent",
+      "derived": {
+        "loaded_cost_multiplier": 1.43,
+        "calculation": "47.39 / 33.17 = 1.4287",
+        "note": "Our arithmetic from the BLS figures, not a figure BLS publishes."
+      },
+      "population": "US private industry workers, all occupations",
+      "source_organisation": "US Bureau of Labor Statistics",
+      "page_title": "Employer Costs for Employee Compensation news release",
+      "url": "https://www.bls.gov/news.release/ecec.nr0.htm",
+      "data_date": "September 2026",
+      "publication_date": "2026-12-16",
+      "accessed": "2026-12-20",
+      "source_quality": "official statistics",
+      "strength": "strong",
+      "limitation": "Average across all private occupations, not clerks. Covers benefits and legally required costs only, not software, space or management overhead. The URL always shows the latest release, so its content will change.",
+      "verified": true
+    },
+    {
+      "id": "ach_error_correction_time",
+      "priority": 4,
+      "metric": "Time to correct one ACH payment error",
+      "value": 45,
+      "unit": "minutes",
+      "population": "Practitioner estimate; no sample",
+      "source_organisation": "Association for Financial Professionals (AFP)",
+      "page_title": "The True Cost of Payments Now",
+      "url": "https://www.financialprofessionals.org/training-resources/resources/articles/Details/the-true-cost-of-payments-now",
+      "data_date": "Not stated",
+      "publication_date": "2022-04-18",
+      "accessed": "2026-12-20",
+      "source_quality": "professional association article (expert estimate, not a survey)",
+      "strength": "weak to moderate",
+      "limitation": "An estimate, not a measurement. Covers correcting an outgoing payment error, which is heavier than clearing a typical unmatched item. The article also puts ACH errors at probably 1% of payments. Several years old.",
+      "verified": true
+    },
+    {
+      "id": "disbursement_error_rate",
+      "priority": 4,
+      "metric": "Duplicate or erroneous supplier payments",
+      "value": {
+        "top_performers": 0.8,
+        "bottom_performers": 2
+      },
+      "unit": "percent of disbursements, by count",
+      "population": "APQC benchmarking participants; sample not stated in the article",
+      "source_organisation": "APQC data, published by CFO.com",
+      "page_title": "Metric of the Month: Detect and Prevent Duplicate or Erroneous Payments",
+      "url": "https://www.cfo.com/news/metric-of-the-month-detect-and-prevent-duplicate-or-erroneous-payments/656852/",
+      "data_date": "Not stated",
+      "publication_date": "2020-03-03",
+      "accessed": "2026-12-25",
+      "source_quality": "industry survey (benchmarking body)",
+      "strength": "moderate",
+      "limitation": "Supplier payments, not refunds, so it is a stand-in. The article gives top and bottom performers and no median. Several years old.",
+      "verified": true
+    }
+  ],
+  "not_found": [
+    {
+      "item": "Independent, transaction-level auto-match or exception rate for payment or bank reconciliation",
+      "result": "no credible public source found",
+      "tried": "Searches on bank reconciliation match rates, cash application match rates and reconciliation surveys. Found only vendor marketing claims and surveys of how many firms are automated. A Nacha article on cash application hit rates redirected to a member login and was not read. A widely repeated 93%/84% split attributed to Trintech could not be traced to Trintech."
+    },
+    {
+      "item": "Measured minutes or cost to resolve one reconciliation exception",
+      "result": "no credible public source found",
+      "tried": "One search on payment exception and repair time, then opened the leading results. Only estimates exist (AFP 45 minutes, Nvoicepay 20 to 30 minutes). A PYMNTS article using 12 minutes and 40 USD per hour is a hypothetical worked example with no source, so it was excluded: https://www.pymnts.com/next-gen-debit/2026/manual-debit-reviews-can-cost-banks-2-4-million-a-year/"
+    },
+    {
+      "item": "Monthly churn split explicitly by SMB versus enterprise",
+      "result": "no credible public source found",
+      "tried": "One search. Results giving explicit SMB and enterprise figures were secondary blogs without a method, and were not opened. ChartMogul's split by account revenue is recorded as the closest proxy."
+    },
+    {
+      "item": "Evidence that connecting a bank feed or data source during onboarding is associated with retention",
+      "result": "no credible public source found",
+      "tried": "One search. A 15% six-month retention claim attributed to Plaid and Stash was not present on either Plaid page opened, so it was excluded. Only the general activation association from Amplitude is recorded."
+    }
+  ]
+}

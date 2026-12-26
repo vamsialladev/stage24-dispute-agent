@@ -1,0 +1,13 @@
+{
+  "note": "Fictional customers of the fictional product Ledgerline.",
+  "customers": [
+    {"customer_id": "CUS-000001", "name": "Harbor & Pine Outfitters"},
+    {"customer_id": "CUS-000002", "name": "Copperline Supply"},
+    {"customer_id": "CUS-000003", "name": "Juniper Dental Group"},
+    {"customer_id": "CUS-000004", "name": "Tidewater Catering"},
+    {"customer_id": "CUS-000005", "name": "Blue Mesa Tools"},
+    {"customer_id": "CUS-000006", "name": "Lantern Books"},
+    {"customer_id": "CUS-000007", "name": "Fernhill Bakery"},
+    {"customer_id": "CUS-000008", "name": "Quarry Lane Cycles"}
+  ]
+}

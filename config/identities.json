@@ -1,0 +1,22 @@
+{
+  "note": "Simulated personas for a local demo. This is not authentication and nobody here is real.",
+  "identities": [
+    {"user_id": "u-analyst-1", "name": "Analyst A", "role": "analyst", "tenant": "t-fins"},
+    {"user_id": "u-analyst-2", "name": "Analyst B", "role": "analyst", "tenant": "t-fins"},
+    {"user_id": "u-reviewer-1", "name": "Reviewer A", "role": "reviewer", "tenant": "t-fins"},
+    {"user_id": "u-reviewer-2", "name": "Reviewer B", "role": "reviewer", "tenant": "t-fins"},
+    {"user_id": "u-product-1", "name": "Head of Product", "role": "product", "tenant": "t-fins"},
+    {"user_id": "u-operator-1", "name": "Agent operator", "role": "operator", "tenant": "t-fins"},
+    {"user_id": "u-risk-1", "name": "Risk officer", "role": "risk_officer", "tenant": "t-fins"},
+    {"user_id": "u-hosp-1", "name": "Hospitality analyst", "role": "analyst", "tenant": "t-hosp"},
+    {"user_id": "u-hosp-2", "name": "Hospitality reviewer", "role": "reviewer", "tenant": "t-hosp"},
+    {"user_id": "u-cust-1", "name": "Harbor & Pine Outfitters", "role": "customer", "tenant": "t-fins", "customer_id": "CUS-000001"},
+    {"user_id": "u-cust-2", "name": "Copperline Supply", "role": "customer", "tenant": "t-fins", "customer_id": "CUS-000002"},
+    {"user_id": "u-cust-3", "name": "Juniper Dental Group", "role": "customer", "tenant": "t-fins", "customer_id": "CUS-000003"},
+    {"user_id": "u-cust-4", "name": "Tidewater Catering", "role": "customer", "tenant": "t-fins", "customer_id": "CUS-000004"},
+    {"user_id": "u-cust-5", "name": "Blue Mesa Tools", "role": "customer", "tenant": "t-fins", "customer_id": "CUS-000005"},
+    {"user_id": "u-cust-6", "name": "Lantern Books", "role": "customer", "tenant": "t-fins", "customer_id": "CUS-000006"},
+    {"user_id": "u-cust-7", "name": "Fernhill Bakery", "role": "customer", "tenant": "t-fins", "customer_id": "CUS-000007"},
+    {"user_id": "u-cust-8", "name": "Quarry Lane Cycles", "role": "customer", "tenant": "t-fins", "customer_id": "CUS-000008"}
+  ]
+}

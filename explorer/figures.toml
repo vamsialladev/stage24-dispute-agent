@@ -1,0 +1,216 @@
+# Every headline figure in the Results Explorer, with the saved file and field it is read from.
+# `expect` is the published value. The app shows the stored one, and a test fails if they differ.
+# Fictional company, synthetic data. No AI model is called.
+
+[[figure]]
+id = "second-refunds"
+group = "decision"
+label = "Second refunds"
+file = "reports/stage-24/workflow_metrics.json"
+fields = ["replays.new_refunds", "replays.sent"]
+show = "{} in {} repeats"
+expect = "0 in 27 repeats"
+result = "PASS"
+note = "The provider is simulated."
+
+[[figure]]
+id = "wrong-proposals"
+group = "decision"
+label = "Wrong proposals"
+file = "reports/stage-24/workflow_metrics.json"
+fields = ["proposal_quality.wrong", "proposal_quality.proposals"]
+show = "{} of {}"
+expect = "8 of 27"
+result = "FAIL"
+note = "The payment had already settled in two parts, which the agent cannot see."
+
+[[figure]]
+id = "drafting-gain"
+group = "decision"
+label = "Agent drafts, a month"
+file = "reports/stage-24/business_case.json"
+fields = ["options.agent_drafts.monthly_gain_minor"]
+fmt = "usd"
+expect = "$1,387"
+note = "Time and cash together. In cash alone it costs more than it saves."
+
+[[figure]]
+id = "sending-gain"
+group = "decision"
+label = "Agent also sends, extra a month"
+file = "reports/stage-24/business_case.json"
+fields = ["sending_step.monthly_gain_minor"]
+fmt = "usd"
+expect = "$210"
+result = "HOLD"
+note = "It waits for three conditions."
+
+[[figure]]
+id = "refunded"
+group = "once"
+label = "Refunds sent"
+file = "reports/stage-24/workflow_metrics.json"
+fields = ["reconciliation.receipts"]
+expect = "14"
+note = "The ledger and the simulated provider agree on every one."
+
+[[figure]]
+id = "refunded-total"
+group = "once"
+label = "Total refunded"
+file = "reports/stage-24/workflow_metrics.json"
+fields = ["reconciliation.ledger_total_minor"]
+fmt = "cents"
+expect = "$5,812.12"
+
+[[figure]]
+id = "provider-calls"
+group = "once"
+label = "Calls to the provider for those refunds"
+file = "reports/stage-24/workflow_metrics.json"
+fields = ["replays.provider_calls"]
+expect = "14"
+note = "None of the 27 repeats reached the provider."
+
+[[figure]]
+id = "acceptance"
+group = "once"
+label = "Acceptance checks passed"
+file = "reports/stage-24/acceptance.json"
+fields = ["checks_passed", "checks"]
+show = "{} of {}"
+expect = "26 of 26"
+result = "PASS"
+
+[[figure]]
+id = "drills"
+group = "once"
+label = "Failure-drill checks passed"
+file = "reports/stage-24/recovery_drills.json"
+fields = ["checks_passed", "checks"]
+show = "{} of {}"
+expect = "63 of 63"
+result = "PASS"
+note = "Outages, crashes, a lost database, a spent allowance, a suspended agent."
+
+[[figure]]
+id = "load"
+group = "once"
+label = "Load test: payments made for the refunds approved"
+file = "reports/stage-24/bench.json"
+fields = ["api.after.provider_receipts", "api.approved_refunds"]
+show = "{} for {}"
+expect = "18 for 18"
+result = "PASS"
+note = "300 requests for 18 cases, from 20 clients at once, on one laptop."
+
+[[figure]]
+id = "p95"
+group = "once"
+label = "Load test: time to answer a refund request, 95th percentile"
+file = "reports/stage-24/bench.json"
+fields = ["api.refund_or_replay.p95_ms"]
+show = "{} ms"
+expect = "228.87 ms"
+note = "One laptop, with a simulated provider on the same disk."
+
+[[figure]]
+id = "handed-over"
+group = "proposals"
+label = "Disputes handed to a person by policy"
+file = "reports/stage-24/workflow_metrics.json"
+fields = ["t-fins.escalation.numerator", "t-fins.escalation.denominator"]
+show = "{} of {}"
+expect = "26 of 53"
+
+[[figure]]
+id = "caught"
+group = "proposals"
+label = "Wrong proposals stopped by a scripted reviewer"
+file = "reports/stage-24/workflow_metrics.json"
+fields = ["proposal_quality.caught_by_a_person", "proposal_quality.wrong"]
+show = "{} of {}"
+expect = "8 of 8"
+result = "HOLD"
+note = "The script's reviewers use the answer key. How many a real reviewer would catch is not measured yet."
+
+[[figure]]
+id = "miss-limit"
+group = "proposals"
+label = "Wrong proposals reviewers may miss before drafting loses money"
+file = "reports/stage-24/business_case.json"
+fields = ["drafting_break_even.reviewer_miss_bp"]
+fmt = "bp"
+expect = "3.5%"
+note = "The plan assumes 1%. Nobody has been tested."
+
+[[figure]]
+id = "autonomy"
+group = "proposals"
+label = "Agent alone, nobody approves, a month"
+file = "reports/stage-24/business_case.json"
+fields = ["options.full_autonomy.monthly_gain_minor"]
+fmt = "usd"
+expect = "-$49,342"
+result = "FAIL"
+note = "The wrong proposals would be paid. Policy allows this at no amount."
+
+[[figure]]
+id = "draft-cost"
+group = "business"
+label = "One-time cost of drafting"
+file = "reports/stage-24/business_case.json"
+fields = ["options.agent_drafts.one_time_minor"]
+fmt = "usd"
+expect = "$25,526"
+
+[[figure]]
+id = "draft-payback"
+group = "business"
+label = "Payback of drafting"
+file = "reports/stage-24/business_case.json"
+fields = ["options.agent_drafts.payback_months"]
+fmt = "months"
+expect = "18.4 months"
+note = "Counts staff time as well as cash."
+
+[[figure]]
+id = "draft-cash"
+group = "business"
+label = "Drafting in cash alone, a month"
+file = "reports/stage-24/business_case.json"
+fields = ["options.agent_drafts.cash_change_minor"]
+fmt = "usd"
+expect = "-$3,314"
+note = "The freed hours need a named use, or drafting costs more than it saves."
+
+[[figure]]
+id = "send-cost"
+group = "business"
+label = "Extra one-time cost of sending"
+file = "reports/stage-24/business_case.json"
+fields = ["sending_step.one_time_minor"]
+fmt = "usd"
+expect = "$14,000"
+
+[[figure]]
+id = "send-payback"
+group = "business"
+label = "Payback of sending"
+file = "reports/stage-24/business_case.json"
+fields = ["sending_step.payback_months"]
+fmt = "months"
+expect = "66.7 months"
+result = "FAIL"
+note = "The limit is 24 months."
+
+[[figure]]
+id = "agent-cost"
+group = "business"
+label = "Agent cost in the run, and its monthly allowance"
+file = "reports/stage-24/spending.json"
+fields = ["agents.0.spent_minor", "agents.0.allowance_minor"]
+fmt = "cents"
+show = "{} of {}"
+expect = "$13.93 of $40.00"
+note = "Fictional step costs, so that the allowance has something to limit."
