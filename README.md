@@ -11,7 +11,7 @@ Meridian Global Group is fictional. Its products, customers, people and results 
 **Demo video:** [watch it on the case study page](https://vamsialla.com/projects/dispute-agent.html#demo) (AI-narrated, 3:57, with captions and a transcript). To click through the same steps yourself, use the [offline walkthrough](docs/stages/24/WALKTHROUGH.md).
 
 **Live app:** the Results Explorer is a read-only page of the saved results. Every headline figure has a Source button. Its code is in [`explorer/`](explorer/).
-The case study links to the hosted copy once that is live. The dispute app itself is a local demo. Two commands start it, with nothing to install. See [Run locally](#run-locally).
+[Open the hosted copy](https://stage24-dispute-agent-explorer.streamlit.app/) (free hosting: may take about 30 seconds to wake). The dispute app itself is a local demo. Two commands start it, with nothing to install. See [Run locally](#run-locally).
 
 **Case study:** [vamsialla.com/projects/dispute-agent.html](https://vamsialla.com/projects/dispute-agent.html)
 
