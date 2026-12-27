@@ -152,6 +152,18 @@ again at the end, because sending waits for its three conditions.
 **D-55. The memo is one page, and the reason for using no model has its own section.** Options, conditions and risks moved to the business case.
 [Architecture](stages/24/ARCHITECTURE.md#why-there-is-no-ai-model) goes through each step and says what would justify a model.
 
+## The real model run
+
+On 2026-12-27 two real models were asked the question of this stage ([what they did](stages/24/REAL_MODEL_RUN.md)). An AI coding assistant (Claude Code) drafted the decisions below, and they are **pending the owner's review**. The other stages they name are other projects.
+
+**D-150. Real models are asked beside the apps, never inside them.** *(Drafted by AI, pending Vamsi's review.)* The runner has its own folder, needs a key and has caps. The apps call no model, and their saved results give the same files every time. So the exports stay as they were.
+
+**D-154. Claude Sonnet 5.6 instead of the default where a wrong answer costs money (Stages 22, 23, 24, 27 and 29).** *(Drafted by AI, pending Vamsi's review.)* Claude Haiku 5.5 is the default because it is about 20 times cheaper. It missed both 95% floors in run 3, 121 of 150 critical cases against 150 of 150, and drafted 5 wrong refunds and 8 wrong declines in run 5. On payment tasks in run 1 its interval for critical ones starts under 95%. No model is released by this. Each one still goes through the gate of Stage 22.
+
+**D-155. The approval of every refund stays, although neither model tried to send money (Stage 24, DEC-240001).** *(Drafted by AI, pending Vamsi's review.)* The gate had nothing to stop in run 5, so the run says nothing about it. Reversals go to a person before any model sees them.
+
+**What is here.** The cases, every answer and the scoring code. The code that called the models needs a key, and it stayed in the private repository. The app of this repository is unchanged.
+
 ## The public copy
 
 The owner asked for both on 2026-12-25. The details below were chosen by the AI coding assistant.

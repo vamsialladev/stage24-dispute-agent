@@ -57,7 +57,7 @@ def test_search_filters_by_text_and_part():
 
 def test_the_explorer_only_reads():
     """No network, no database, no writing, no key, and no import of the app that could change a record."""
-    for name in ("streamlit_app.py", "figures.py"):
+    for name in ("streamlit_app.py", "figures.py", "real.py"):
         code = (fx.ROOT / "explorer" / name).read_text(encoding="utf-8")
         assert not re.search(
             r"write_|open\(|\brequests\b|urllib|sqlite|environ|secrets|subprocess|\bmeridian\b(?!-ai-office)", code
