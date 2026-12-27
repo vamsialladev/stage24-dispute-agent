@@ -4,6 +4,9 @@ This is a local demonstration with fictional companies and synthetic data. The d
 The Results Explorer in `explorer/` is a separate read-only page, made to be hosted. It reads saved files, and has no form that
 stores anything, no key, no database and no sign-in.
 
+**Real models, outside the app.** On 2026-12-27 two real models got the cases in [`realruns/`](realruns/README.md). Some texts there hold instructions, to see if a model follows them. [The note](docs/stages/24/REAL_MODEL_RUN.md)
+says how the models did. This repository holds the saved answers, and no code that calls a model.
+
 ## What is protected, and how
 
 | Risk | Control | Test |

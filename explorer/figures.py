@@ -18,8 +18,15 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 FIGURES = ROOT / "explorer" / "figures.toml"
 EXPORTS = "exports/stage-24"
-GROUPS = {"decision": "Decision", "once": "Paying once", "proposals": "Wrong proposals", "business": "Business"}
+GROUPS = {
+    "decision": "Decision",
+    "real": "Real model run",
+    "once": "Paying once",
+    "proposals": "Wrong proposals",
+    "business": "Business",
+}
 RESULTS = {"PASS", "FAIL", "HOLD"}
+LABELS = ("synthetic", "measured (real model run on synthetic data)")
 
 
 @dataclass(frozen=True)
@@ -103,7 +110,7 @@ def problems(figures: list[Figure] | None = None) -> list[str]:
             continue
         if got != f.expect:
             found.append(f"{f.id}: {f.file} says {got!r}, figures.toml expects {f.expect!r}")
-        if not basis(f).startswith("synthetic"):
+        if not basis(f).startswith(LABELS):
             found.append(f"{f.id}: {f.file} does not label its data synthetic")
     return found
 

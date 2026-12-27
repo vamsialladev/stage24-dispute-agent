@@ -1,7 +1,7 @@
 """Dispute Agent Results Explorer: the saved results of Stage 24, read-only.
 
-It reads committed files in `reports/stage-24/` and `exports/stage-24/`, the same ones the read-only snapshot is built
-from. It calls no AI model, needs no key, runs no test and saves nothing. Run it:
+It reads committed files in `reports/stage-24/`, `reports/real-runs/` and `exports/stage-24/`. It calls no AI model,
+needs no key, runs no test and saves nothing. Run it:
 
     python -m pip install -r explorer/requirements.txt
     python -m streamlit run explorer/streamlit_app.py
@@ -22,6 +22,7 @@ if str(ROOT) not in sys.path:
 import streamlit as st  # noqa: E402
 
 from explorer import figures as fx  # noqa: E402
+from explorer.real import pointer, real_tab  # noqa: E402
 
 REPO = "https://github.com/vamsialladev/stage24-dispute-agent"
 CASE_STUDY = "https://vamsialla.com/projects/dispute-agent.html"
@@ -95,6 +96,7 @@ def rows(figures: list[fx.Figure], group: str) -> None:
 def decision_tab(figures: list[fx.Figure]) -> None:
     d, *others = fx.records("decisions")
     st.warning(md(f"**{d['recommendation']}** {d['rationale']}"))
+    pointer()
     st.markdown(f"**The question:** {d['question']}")
     main = [f for f in figures if f.group == "decision"]
     for column, f in zip(st.columns(len(main)), main, strict=True):
@@ -317,17 +319,22 @@ def main() -> None:
         "Nothing runs here, and every headline figure has a **Source** button."
     )
     st.info(
-        "**Fictional company, synthetic data. No AI model is called.** The agent's steps are ordinary code, the "
-        "payment provider is simulated and no money moves. The agent app itself runs on one computer and is not hosted."
+        "**Fictional company, synthetic data. This page calls no AI model.** The agent's steps are ordinary code, "
+        "the payment provider is simulated and no money moves. The agent app itself runs on one computer and is not "
+        "hosted."
     )
     figures = fx.load()
     tabs = st.tabs([*fx.GROUPS.values(), "Proposals", "Evidence"])
-    for tab, show in zip(tabs, (decision_tab, once_tab, proposals_tab, business_tab), strict=False):
+
+    def real(shown: list[fx.Figure]) -> None:
+        real_tab(shown, rows)
+
+    for tab, show in zip(tabs, (decision_tab, real, once_tab, proposals_tab, business_tab), strict=False):
         with tab:
             show(figures)
-    with tabs[4]:
-        cases_tab()
     with tabs[5]:
+        cases_tab()
+    with tabs[6]:
         evidence_tab(figures)
     st.divider()
     st.caption(

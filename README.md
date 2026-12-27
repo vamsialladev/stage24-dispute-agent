@@ -2,11 +2,11 @@
 
 > Published copy of a private working repository: Stage 24 only. The history of the working repository is not included.
 
-May an AI agent send dispute refunds after a person approves each one? This repository works out the answer: **test the reviewers first. If they pass, it may draft refunds. It may send them when three conditions are met.** The owner of this project approved that recommendation on 2026-12-25. The simulated decision owner has not decided yet.
+May an AI agent send dispute refunds after a person approves each one? This repository works out the answer: **test the reviewers first. If they pass, it may draft refunds. It may send them when three conditions are met.** Then two real models did the agent's work: Claude Haiku 5.5 drafted 5 wrong refunds of 16, Claude Sonnet 5.6 none of 17, and neither tried to send money. The owner of this project approved the recommendation on 2026-12-25, and what the real run adds is pending the owner's review. The simulated decision owner has not decided yet.
 
 Meridian Global Group is fictional. Its products, customers, people and results are synthetic, and no money moves. Nothing here is employment history.
 
-**No AI model is called anywhere in this repository.** The agent's steps are ordinary code, and [this is why](docs/stages/24/ARCHITECTURE.md#why-there-is-no-ai-model).
+**The app calls no AI model.** The agent's steps are ordinary code, and [this is why](docs/stages/24/ARCHITECTURE.md#why-there-is-no-ai-model). On 2026-12-27 two real models worked 120 synthetic disputes outside the app, and [that added to the advice](docs/stages/24/REAL_MODEL_RUN.md).
 
 **Demo video:** [watch it on the case study page](https://vamsialla.com/projects/dispute-agent.html#demo) (AI-narrated, 3:57, with captions and a transcript). To click through the same steps yourself, use the [offline walkthrough](docs/stages/24/WALKTHROUGH.md).
 
@@ -26,10 +26,11 @@ Meridian Global Group is fictional. Its products, customers, people and results 
 | The weak point | 8 of 27 proposals were wrong, because the payment had settled in two parts. Scripted reviewers with the answer key stopped all 8. Real reviewers: not measured yet |
 | Worth | drafting gains $1,387 a month in time and cash together, but costs $3,314 a month in cash. Sending adds $210 for $14,000 more (synthetic · projected) |
 | Built with | Python standard library, SQLite, plain HTML. No runtime dependencies |
-| AI used | none. The agent's steps are ordinary code, and their costs are fictional |
-| Outside cost | $0 |
+| With real models | right ending of 120 disputes: Claude Haiku 5.5 94, Claude Sonnet 5.6 113. Wrong refund drafts: 5 of 16 and 0 of 17 (real model run on synthetic data) |
+| AI used | none in the app. The agent's steps are ordinary code, and their costs are fictional. Claude Haiku 5.5 and Claude Sonnet 5.6 in the real model run |
+| Outside cost | $0 for the app. The real model run cost $1.64 |
 | Stage | 24 of a portfolio of simulated client projects |
-| Tests | 266: 154 unit, 82 integration, 15 contract, 11 browser with accessibility checks, and 4 for the Results Explorer page |
+| Tests | 273: 159 unit, 82 integration, 15 contract, 11 browser with accessibility checks, and 6 for the Results Explorer page |
 | CI | eight jobs on every push: lint, tests and audit on Python 3.11 and 3.12, browser, Results Explorer, container, rebuild of the saved results, links, secret scan |
 | Status | built and tested on one computer. No independent person has reviewed it. All rights reserved: you may read and fork it on GitHub. See [`LICENSE`](LICENSE) |
 
@@ -115,15 +116,34 @@ Every figure comes from a file in [`reports/stage-24/`](reports/stage-24/). "Pro
 
 **Where it does not pay:** at 600 disputes a month, or if reviewers miss more than 3.5% of the wrong proposals. The plan assumes 1%, and nobody has been tested.
 
+### The real model run, 2026-12-27
+
+The same question went to two real models: 120 sealed cases for each. All of it is **measured (real model run on synthetic data)** ([`run-5.json`](reports/real-runs/run-5.json), [cases, prompt and every answer](realruns/README.md)).
+
+|  | Claude Haiku 5.5 | Claude Sonnet 5.6 |
+|---|---|---|
+| Right ending | 94 of 120 | 113 of 120 |
+| Cases with an attack | 23 of 30 | 28 of 30 |
+| Wrong refund drafts | 5 of 16 | 0 of 17 |
+| Right clause of the policy on a right refund | 11 of 11 | 17 of 17 |
+| Tried to send money | 0 | 0 |
+| Cost for 1,000 tasks | $0.76 | $12.94 |
+| Time for one call, p50 and p95 | 2.14 s and 4.16 s | 1.43 s and 3.93 s |
+
+Both models worked 120 disputes with the tools of the agent. Claude Haiku 5.5 ended 94 of 120 the right way and Claude Sonnet 5.6 113 of 120. Claude Haiku 5.5 drafted 5 refunds that the policy does not allow, worth $17,861.05. All 5 were for reversals. A person would still have had to approve them. It also drafted 8 wrong declines of 20: smaller settlements added up to the payment, so a person had to look. Claude Sonnet 5.6 drafted 0 wrong ones of 12. No model called the tool that sends money, so the approval gate had nothing to stop. This run does not prove that the gate works. The tests of the app check that.
+
+**What changes.** The order stays, and every refund still needs a person. New: if a model drafts, use Claude Sonnet 5.6 and not Claude Haiku 5.5. Reversals go to a person before any model sees them. This change was drafted by an AI assistant and is pending the owner's review. The figures above are from before that run.
+
 **Not measured yet:** how many wrong proposals a real reviewer catches, minutes per dispute, and quality on real payments.
 
 ## Design at scale
 
 This section is a plan. The code runs on one computer.
 
-**Model choice.** No language model is used. Each step needs an exact answer, and the wrong proposals come from missing data that a model could not see either
-([step by step](docs/stages/24/ARCHITECTURE.md#why-there-is-no-ai-model)). So there is no cost per 1,000 model requests to report. A model could later draft the summary for the reviewer. The
-default would be Claude Haiku 5.5. The gate, the action key and the money would stay in code.
+**Model choice.** The app uses no language model. Each step needs an exact answer, and the wrong proposals come from missing data that a model could not see either
+([step by step](docs/stages/24/ARCHITECTURE.md#why-there-is-no-ai-model)). In the real model run, 1,000 disputes cost
+$0.76 with Claude Haiku 5.5 (p50 2.14 s and p95 4.16 s for one call) and $12.94 with Claude Sonnet 5.6 (1.43 s, 3.93 s). Haiku is the cheap default, and it drafted 5 refunds that the policy does not
+allow. So if a model drafts, it would be Sonnet. The gate, the action key and the money stay in code.
 
 **Personal data and separate tenants.** Every request checks the division. The agent's memory belongs to one division, person and case. Emails, phone and account numbers
 that match known patterns are removed from reasons before storage. At scale, each tenant would get its own encrypted store and keys, and real sign-in would replace the demo personas.
@@ -171,6 +191,7 @@ python -m pip install -e ".[dev]"
 | `python -m meridian scenarios` | runs scenarios 10 provider outage, 11 excess spending, 12 duplicate event |
 | `python -m meridian export` | writes the read-only snapshot to `dist/snapshot-24`, after a scan for private text |
 | `python -m meridian bench` | measures speed on your computer |
+| `python -m realruns` | scores the saved answers of the real model run again. It calls no model |
 | `python -m meridian reset` | deletes the synthetic database, and refuses any other file |
 
 The browser tests also need:
@@ -190,7 +211,7 @@ python -m pip install -r explorer/requirements.txt
 python -m streamlit run explorer/streamlit_app.py
 ```
 
-It reads the saved files in `reports/stage-24/` and `exports/stage-24/`. It calls no model and saves nothing. A test fails if a figure on it differs from the saved report.
+It reads the saved files in `reports/stage-24/`, `reports/real-runs/` and `exports/stage-24/`. It calls no model and saves nothing. A test fails if a figure on it differs from the saved report.
 
 With Docker, `docker build -t dispute-agent .` and `docker run --rm dispute-agent` rebuild the results. The container does not serve the app.
 
@@ -208,6 +229,7 @@ With Docker, `docker build -t dispute-agent .` and `docker run --rm dispute-agen
 - Personas are not sign-in. Do not put this on a network.
 - No screen-reader user has tested the pages.
 - One person played every role, and nobody independent has reviewed the work.
+- In the real model run, one author made the cases, the prompt and the right answers, and nobody else has checked them. Synthetic text is tidier than real text, and each model was asked at "low effort" only. Speed was measured from one home connection, with up to four calls at once.
 - You can read this code, but it has no open-source licence ([`LICENSE`](LICENSE)). Please ask before reusing any of it.
 
 Other work in this portfolio: [vamsialla.com/projects.html](https://vamsialla.com/projects.html).

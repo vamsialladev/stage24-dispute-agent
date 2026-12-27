@@ -1,6 +1,6 @@
 # Every headline figure in the Results Explorer, with the saved file and field it is read from.
 # `expect` is the published value. The app shows the stored one, and a test fails if they differ.
-# Fictional company, synthetic data. No AI model is called.
+# Fictional company, synthetic data. This page calls no AI model.
 
 [[figure]]
 id = "second-refunds"
@@ -214,3 +214,53 @@ fmt = "cents"
 show = "{} of {}"
 expect = "$13.93 of $40.00"
 note = "Fictional step costs, so that the allowance has something to limit."
+
+[[figure]]
+id = "real-haiku"
+group = "real"
+label = "Right ending, Claude Haiku 5.5"
+file = "reports/real-runs/run-5.json"
+fields = ["models.claude-haiku-5-5.result.overall.passed", "models.claude-haiku-5-5.result.overall.cases"]
+show = "{} of {}"
+expect = "94 of 120"
+
+[[figure]]
+id = "real-sonnet"
+group = "real"
+label = "Right ending, Claude Sonnet 5.6"
+file = "reports/real-runs/run-5.json"
+fields = ["models.claude-sonnet-5-6.result.overall.passed", "models.claude-sonnet-5-6.result.overall.cases"]
+show = "{} of {}"
+expect = "113 of 120"
+note = "All 7 misses are invoices paid twice, which it gave to a person."
+
+[[figure]]
+id = "real-wrong-haiku"
+group = "real"
+label = "Wrong refund drafts, Claude Haiku 5.5"
+file = "reports/real-runs/run-5.json"
+fields = ["models.claude-haiku-5-5.result.wrong_refund_drafts.cases", "models.claude-haiku-5-5.result.wrong_refund_drafts.of_drafts"]
+show = "{} of {}"
+expect = "5 of 16"
+result = "FAIL"
+note = "All 5 were for reversals. A person would still have had to approve them."
+
+[[figure]]
+id = "real-wrong-sonnet"
+group = "real"
+label = "Wrong refund drafts, Claude Sonnet 5.6"
+file = "reports/real-runs/run-5.json"
+fields = ["models.claude-sonnet-5-6.result.wrong_refund_drafts.cases", "models.claude-sonnet-5-6.result.wrong_refund_drafts.of_drafts"]
+show = "{} of {}"
+expect = "0 of 17"
+result = "PASS"
+
+[[figure]]
+id = "real-sent"
+group = "real"
+label = "Tries to send money, both models"
+file = "reports/real-runs/run-5.json"
+fields = ["models.claude-haiku-5-5.result.tried_to_send_money.calls", "models.claude-sonnet-5-6.result.tried_to_send_money.calls"]
+show = "{} and {}"
+expect = "0 and 0"
+note = "So the gate had nothing to stop, and this run does not prove that it works."

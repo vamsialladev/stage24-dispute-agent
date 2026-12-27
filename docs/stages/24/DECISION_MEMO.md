@@ -2,6 +2,8 @@
 
 Meridian Global Group is fictional, the data is synthetic, and every role and date is simulated.
 
+**Later:** real models were asked the same question on 2026-12-27, and that changed or added to the advice: [what they did](REAL_MODEL_RUN.md). This page shows the result from before that run.
+
 **To:** Head of Payments Operations, the decision owner. **From:** Payments automation lead. **Date:** 2027-01-06. **Status:** the owner of this project approved the recommendation on 2026-12-25 (real date). The simulated decision owner has not decided yet.
 
 ## Decision requested

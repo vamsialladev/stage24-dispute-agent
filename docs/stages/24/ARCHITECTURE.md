@@ -7,6 +7,8 @@ ordinary code.
 
 ## Why there is no AI model
 
+**Later, on 2026-12-27, two real models were asked this stage's question:** [what they did, and what changes](REAL_MODEL_RUN.md). The app still calls none.
+
 Each step was compared with plain code first. A model had to do the step better to earn its place, and none could.
 
 | Step | What it needs | Why code is enough |
@@ -19,13 +21,13 @@ Each step was compared with plain code first. A model had to do the step better 
 | Send, repeat, recover | the same answer every time | One key per case. A model that answers differently on a retry would be the risk this stage removes |
 
 **Would a model have caught the 8 wrong proposals?** Not from what the agent is given. The settlements that show the split are not in its case file. Better
-data fixes that: Ledgerline can add settlements up with ordinary arithmetic. No model was run here, so this is reasoning and not a measurement.
+data fixes that: Ledgerline can add settlements up with ordinary arithmetic. No model was run on those 8, so this is reasoning and not a measurement.
 
 **What it saves:** $0 of model cost, nothing sent to an outside company, no prompt injection, and the same result on every run
 (`test_reset_then_demo_gives_identical_stage_24_files`).
 
 **What would change this:** customers' free-text messages arriving as evidence, or reviewers asking for a written summary. A model could then draft text for a person to
-read. The default would be Claude Haiku 5.5, tested first on held-out cases for quality, cost, delay, injection and refusals. The gate, the key and the money
+read. The model would be tested first on held-out cases for quality, cost, delay, injection and refusals. The gate, the key and the money
 would stay in code.
 
 ## Context
