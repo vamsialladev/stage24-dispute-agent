@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import re
 from collections.abc import Callable
+from math import sqrt
 
 import streamlit as st
 
@@ -31,6 +33,15 @@ def pointer() -> None:
     )
 
 
+def interval(share: str) -> str:
+    """The 95% Wilson interval of "94 of 120", worked out as in the report. A test compares the two."""
+    k, n = map(int, share.split(" of "))
+    z2 = 1.959963984540054**2
+    middle = (k / n + z2 / (2 * n)) / (1 + z2 / n)
+    half = sqrt(z2 * (k / n * (1 - k / n) / n + z2 / (4 * n * n))) / (1 + z2 / n)
+    return f"{100 * max(0, middle - half):.1f}% to {100 * min(1, middle + half):.1f}%"
+
+
 def speed(model: str) -> dict[str, str]:
     use, paid = fx.data(RUN["report"])["models"][model]["usage"], RUN["usage"][model]
     return {
@@ -53,6 +64,11 @@ def real_tab(figures: list[fx.Figure], rows: Callable[[list[fx.Figure], str], No
     rows(figures, "real")
     st.table([dict(zip(("Result", *NAMES.values()), map(md, r), strict=True)) for r in STAGE["table"]])
     st.markdown(md(STAGE["finding"]))
+    st.subheader("How sure the counts are")
+    shares = [r for r in STAGE["table"] if all(re.fullmatch(r"\d+ of \d+", x) for x in r[1:])]
+    names = ("95% interval", *NAMES.values())
+    st.table([dict(zip(names, (r[0], *map(interval, r[1:])), strict=True)) for r in shares])
+    st.caption("With new cases of the same kind, the true share probably lies in this range. Few cases make it wide.")
     st.subheader("What it cost, and how long it took")
     st.table([speed(m) for m in NAMES])
     st.caption(

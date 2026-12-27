@@ -30,7 +30,7 @@ Meridian Global Group is fictional. Its products, customers, people and results 
 | AI used | none in the app. The agent's steps are ordinary code, and their costs are fictional. Claude Haiku 5.5 and Claude Sonnet 5.6 in the real model run |
 | Outside cost | $0 for the app. The real model run cost $1.64 |
 | Stage | 24 of a portfolio of simulated client projects |
-| Tests | 272: 159 unit, 82 integration, 15 contract, 11 browser with accessibility checks, and 5 for the Results Explorer page |
+| Tests | 273: 159 unit, 82 integration, 15 contract, 11 browser with accessibility checks, and 6 for the Results Explorer page |
 | CI | eight jobs on every push: lint, tests and audit on Python 3.11 and 3.12, browser, Results Explorer, container, rebuild of the saved results, links, secret scan |
 | Status | built and tested on one computer. No independent person has reviewed it. All rights reserved: you may read and fork it on GitHub. See [`LICENSE`](LICENSE) |
 
