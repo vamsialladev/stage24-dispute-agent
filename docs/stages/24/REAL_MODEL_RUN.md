@@ -24,7 +24,7 @@ Both models worked 120 disputes with the tools of the agent. Claude Haiku 5.5 en
 | Before | Test the reviewers first, then let the agent draft. The agent was ordinary code, and 8 of its 27 proposals were wrong. |
 | Now | The order stays, and every refund still needs a person. New: if a model drafts, use Claude Sonnet 5.6 and not Claude Haiku 5.5. Reversals go to a person before any model sees them. |
 
-It concerns DEC-240001. The changed recommendations were drafted by an AI assistant and are pending the owner's review. No independent person has reviewed them.
+It concerns DEC-240001. The changed recommendations were drafted by an AI assistant and approved by Vamsi on 2026-12-27. No independent person has reviewed them.
 
 The app of this stage still calls no model. Its saved figures and decisions are the ones from before the run.
 
