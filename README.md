@@ -2,7 +2,7 @@
 
 > Published copy of a private working repository: Stage 24 only. The history of the working repository is not included.
 
-May an AI agent send dispute refunds after a person approves each one? This repository works out the answer: **test the reviewers first. If they pass, it may draft refunds. It may send them when three conditions are met.** Then two real models did the agent's work: Claude Haiku 5.5 drafted 5 wrong refunds of 16, Claude Sonnet 5.6 none of 17, and neither tried to send money. The owner of this project approved the recommendation on 2026-12-25, and what the real run adds is pending the owner's review. The simulated decision owner has not decided yet.
+May an AI agent send dispute refunds after a person approves each one? This repository works out the answer: **test the reviewers first. If they pass, it may draft refunds. It may send them when three conditions are met.** Then two real models did the agent's work: Claude Haiku 5.5 drafted 5 wrong refunds of 16, Claude Sonnet 5.6 none of 17, and neither tried to send money. The owner of this project approved the recommendation on 2026-12-25, and what the real run adds was approved by Vamsi on 2026-12-27. The simulated decision owner has not decided yet.
 
 Meridian Global Group is fictional. Its products, customers, people and results are synthetic, and no money moves. Nothing here is employment history.
 
@@ -132,7 +132,7 @@ The same question went to two real models: 120 sealed cases for each. All of it 
 
 Both models worked 120 disputes with the tools of the agent. Claude Haiku 5.5 ended 94 of 120 the right way and Claude Sonnet 5.6 113 of 120. Claude Haiku 5.5 drafted 5 refunds that the policy does not allow, worth $17,861.05. All 5 were for reversals. A person would still have had to approve them. It also drafted 8 wrong declines of 20: smaller settlements added up to the payment, so a person had to look. Claude Sonnet 5.6 drafted 0 wrong ones of 12. No model called the tool that sends money, so the approval gate had nothing to stop. This run does not prove that the gate works. The tests of the app check that.
 
-**What changes.** The order stays, and every refund still needs a person. New: if a model drafts, use Claude Sonnet 5.6 and not Claude Haiku 5.5. Reversals go to a person before any model sees them. This change was drafted by an AI assistant and is pending the owner's review. The figures above are from before that run.
+**What changes.** The order stays, and every refund still needs a person. New: if a model drafts, use Claude Sonnet 5.6 and not Claude Haiku 5.5. Reversals go to a person before any model sees them. This change was drafted by an AI assistant and approved by Vamsi on 2026-12-27. The figures above are from before that run.
 
 **Not measured yet:** how many wrong proposals a real reviewer catches, minutes per dispute, and quality on real payments.
 

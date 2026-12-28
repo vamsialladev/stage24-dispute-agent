@@ -55,7 +55,7 @@ def test_the_real_run_is_shown_with_its_label_and_status(page):
     said = text(page).replace("\\", "")
     assert "Later, with real models" in said
     assert "measured (real model run on synthetic data), 2026-12-27" in said
-    assert "drafted by an AI assistant and are pending the owner's review" in said
+    assert "drafted by an AI assistant and approved by Vamsi on 2026-12-27" in said
 
 
 def test_dollar_signs_never_turn_into_formulas(page):

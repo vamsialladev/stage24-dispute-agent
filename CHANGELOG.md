@@ -1,10 +1,15 @@
 # Changelog
 
+## 2026-12-27: the owner's approval
+
+- The recommendations and design decisions that an AI assistant drafted are approved by Vamsi on 2026-12-27. The texts, the saved decision files and the tests say so. No result and no figure changed.
+- This is the owner's approval. No independent person has reviewed the work.
+
 ## 2026-12-27, the real model run
 
 - Two real models, Claude Haiku 5.5 and Claude Sonnet 5.6, were asked this stage's question on 120 synthetic cases, outside the app. The results are in
   [the note](docs/stages/24/REAL_MODEL_RUN.md), with every case and answer in [`realruns/`](realruns/README.md), and on a new tab of the Results Explorer.
-- They changed or added to the advice. The change was drafted by an AI assistant and is pending the owner's review.
+- They changed or added to the advice. The change was drafted by an AI assistant and approved by Vamsi on 2026-12-27.
 - The app, its exports and its earlier results are unchanged.
 
 ## 1.0.0, 2026-12-25
